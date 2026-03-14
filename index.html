@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Math Derivative Calculator</title>
+
+    <!-- Math.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.min.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Segoe UI", sans-serif;
+            background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+            overflow: hidden;
+        }
+
+        /* Floating Symbols */
+        .symbol {
+            position: absolute;
+            color: rgba(255,255,255,0.15);
+            font-size: 24px;
+            animation: floatUp 10s linear infinite;
+        }
+
+        @keyframes floatUp {
+            from {
+                transform: translateY(100vh);
+            }
+            to {
+                transform: translateY(-10vh);
+            }
+        }
+
+        .calculator {
+            position: relative;
+            z-index: 10;
+            background: white;
+            width: 520px;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 0 30px rgba(0,0,0,0.6);
+            text-align: center;
+            margin: auto;
+            top: 50%;
+            transform: translateY(10%);
+        }
+
+        h1 {
+            font-family: "Georgia", serif;
+            color: #2c5364;
+        }
+
+        input, select, button {
+            padding: 10px;
+            margin: 10px;
+            font-size: 16px;
+            border-radius: 8px;
+        }
+
+        input {
+            width: 90%;
+        }
+
+        button {
+            background-color: #2c5364;
+            color: white;
+            border: none;
+            width: 60%;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #1b3a4b;
+        }
+
+        .result-box {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f2f2f2;
+            border-radius: 10px;
+            text-align: left;
+            font-family: "Courier New", monospace;
+            min-height: 100px;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Floating Symbols -->
+<script>
+    const symbols = ["+", "-", "×", "÷", "π", "∫", "√", "∑", "∞", "θ"];
+
+    for (let i = 0; i < 25; i++) {
+        let span = document.createElement("div");
+        span.className = "symbol";
+        span.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+        span.style.left = Math.random() * 100 + "vw";
+        span.style.animationDuration = (5 + Math.random() * 10) + "s";
+        span.style.fontSize = (20 + Math.random() * 30) + "px";
+        document.body.appendChild(span);
+    }
+</script>
+
+<div class="calculator">
+    <h1>Math Derivative Calculator</h1>
+
+    <input type="text" id="expression"
+    placeholder="Example: sin(x) + cos(x) + x^2">
+
+    <br>
+
+    <label>Differentiate with respect to:</label>
+    <select id="variable">
+        <option value="x">x</option>
+        <option value="y">y</option>
+        <option value="z">z</option>
+    </select>
+
+    <br>
+
+    <button onclick="calculate()">Calculate</button>
+
+    <div class="result-box" id="output">
+        Results will appear here...
+    </div>
+</div>
+
+<script>
+function calculate() {
+    try {
+        let expr = document.getElementById("expression").value;
+        let variable = document.getElementById("variable").value;
+
+        let first = math.derivative(expr, variable);
+        let second = math.derivative(first, variable);
+        let third = math.derivative(second, variable);
+
+        document.getElementById("output").innerHTML =
+            "<b>First Derivative:</b><br>" + first.toString() +
+            "<br><br><b>Second Derivative:</b><br>" + second.toString() +
+            "<br><br><b>Third Derivative:</b><br>" + third.toString();
+
+    } catch (err) {
+        document.getElementById("output").innerHTML =
+            "<span style='color:red;'>Invalid Expression!</span>";
+    }
+}
+</script>
+
+</body>
+</html>
